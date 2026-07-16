@@ -2,6 +2,7 @@ package br.com.usecheck.users.infra.config;
 
 import br.com.usecheck.users.core.gateway.IUserGateway;
 import br.com.usecheck.users.core.usecase.*;
+import br.com.usecheck.usersAuth.core.gateway.IEncryptPassword;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
@@ -10,9 +11,10 @@ public class BeanConfiguration {
 
     @Bean
     public CreateUserUseCase createUserUseCase(
-            IUserGateway userGateway
+            IUserGateway userGateway,
+            IEncryptPassword encryptPassword
     ) {
-        return new CreateUserUseCase(userGateway);
+        return new CreateUserUseCase(userGateway, encryptPassword);
     }
 
     @Bean

@@ -5,6 +5,7 @@ import br.com.usecheck.users.core.dto.input.CreateUserDTO;
 import br.com.usecheck.users.core.dto.output.OutputUserDTO;
 import br.com.usecheck.users.core.exception.UserExistByEmailException;
 import br.com.usecheck.users.core.gateway.IUserGateway;
+import br.com.usecheck.usersAuth.core.gateway.IEncryptPassword;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -24,6 +25,7 @@ class CreateUserUseCaseTest {
 
     @Mock
     private IUserGateway userGateway;
+    private IEncryptPassword encryptPassword;
 
     private CreateUserUseCase useCase;
 
@@ -39,7 +41,7 @@ class CreateUserUseCaseTest {
 
     @BeforeEach
     void setUp() {
-        useCase = new CreateUserUseCase(userGateway);
+        useCase = new CreateUserUseCase(userGateway, encryptPassword);
     }
 
     @Test
