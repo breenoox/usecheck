@@ -1,7 +1,7 @@
 package br.com.usecheck.organizations.infra.mapper;
 
 import br.com.usecheck.organizations.core.domain.Organization;
-import br.com.usecheck.organizations.infra.OrganizationPersistenceDTO;
+import br.com.usecheck.organizations.core.dto.OrganizationPersistenceDTO;
 import br.com.usecheck.organizations.infra.entity.OrganizationEntity;
 
 public class OrganizationMapper {

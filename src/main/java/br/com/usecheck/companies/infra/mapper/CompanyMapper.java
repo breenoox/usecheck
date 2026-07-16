@@ -1,7 +1,7 @@
 package br.com.usecheck.companies.infra.mapper;
 
 import br.com.usecheck.companies.core.domain.Company;
-import br.com.usecheck.companies.infra.CompanyPersistenceDTO;
+import br.com.usecheck.companies.core.dto.CompanyPersistenceDTO;
 import br.com.usecheck.companies.infra.entity.CompanyEntity;
 import br.com.usecheck.organizations.infra.entity.OrganizationEntity;
 

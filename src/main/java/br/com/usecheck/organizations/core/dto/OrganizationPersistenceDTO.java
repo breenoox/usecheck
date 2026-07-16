@@ -1,4 +1,4 @@
-package br.com.usecheck.organizations.infra;
+package br.com.usecheck.organizations.core.dto;
 
 import java.time.LocalDateTime;
 

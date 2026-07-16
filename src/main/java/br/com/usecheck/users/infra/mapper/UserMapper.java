@@ -1,7 +1,7 @@
 package br.com.usecheck.users.infra.mapper;
 
 import br.com.usecheck.users.core.domain.User;
-import br.com.usecheck.users.infra.UserPersistenceDTO;
+import br.com.usecheck.users.core.dto.UserPersistenceDTO;
 import br.com.usecheck.users.infra.entity.UserEntity;
 
 public class UserMapper {

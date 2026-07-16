@@ -1,8 +1,7 @@
 package br.com.usecheck.users.core.domain;
 
-import br.com.usecheck.base.domain.BaseEntity;
 import br.com.usecheck.users.core.dto.output.OutputUserDTO;
-import br.com.usecheck.users.infra.UserPersistenceDTO;
+import br.com.usecheck.users.core.dto.UserPersistenceDTO;
 
 import java.time.LocalDateTime;
 import java.util.Objects;
