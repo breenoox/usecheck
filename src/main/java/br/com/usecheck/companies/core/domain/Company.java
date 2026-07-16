@@ -1,7 +1,7 @@
 package br.com.usecheck.companies.core.domain;
 
 import br.com.usecheck.companies.core.dto.output.OutputCompanyDTO;
-import br.com.usecheck.companies.infra.CompanyPersistenceDTO;
+import br.com.usecheck.companies.core.dto.CompanyPersistenceDTO;
 
 import java.time.LocalDateTime;
 import java.util.Objects;

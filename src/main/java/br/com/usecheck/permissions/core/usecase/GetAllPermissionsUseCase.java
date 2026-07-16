@@ -13,7 +13,7 @@ public class GetAllPermissionsUseCase {
         this.permissionGateway = permissionGateway;
     }
 
-    public PaginatedResponseDTO<OutputPermissionDTO> getAllPermissions() {
+    public PaginatedResponseDTO<OutputPermissionDTO> execute() {
         PaginatedResponseDTO<Permission> permissions = permissionGateway.getPermissions(0, 2);
 
         var permissionsOutput = permissions.items().stream()
