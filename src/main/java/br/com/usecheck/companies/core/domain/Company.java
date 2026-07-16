@@ -113,4 +113,36 @@ public class Company {
                 updated_at
         );
     }
+
+    public Long getId() {
+        return id;
+    }
+
+    public Long getOrganizationId() {
+        return organization_id;
+    }
+
+    public String getBusinessName() {
+        return business_name;
+    }
+
+    public String getCompanyName() {
+        return company_name;
+    }
+
+    public String getCnpj() {
+        return cnpj;
+    }
+
+    public boolean isActive() {
+        return active;
+    }
+
+    public LocalDateTime getCreatedAt() {
+        return created_at;
+    }
+
+    public LocalDateTime getUpdatedAt() {
+        return updated_at;
+    }
 }
