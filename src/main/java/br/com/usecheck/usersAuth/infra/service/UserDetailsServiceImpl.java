@@ -1,4 +1,4 @@
-package br.com.usecheck.usersAuth.infra;
+package br.com.usecheck.usersAuth.infra.service;
 
 import br.com.usecheck.users.infra.repository.UserJpaRepository;
 import lombok.RequiredArgsConstructor;

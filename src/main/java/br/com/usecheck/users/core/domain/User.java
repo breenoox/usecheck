@@ -75,6 +75,10 @@ public class User {
         this.permission_id = permission_id;
     }
 
+    public void changePassword(String hashedPassword) {
+        this.password = Objects.requireNonNull(hashedPassword, "Password cannot be null");
+    }
+
     public OutputUserDTO toOutput() {
         return new OutputUserDTO(
                 this.id,

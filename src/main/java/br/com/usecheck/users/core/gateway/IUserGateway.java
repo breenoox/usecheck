@@ -9,6 +9,7 @@ public interface IUserGateway {
     User save(User user);
     User update(User user);
     Optional<User> findUserById(Long id);
+    Optional<User> findUserByEmail(String email);
     PaginatedResponseDTO<User> findAllUsers(int page, int size);
 
     boolean existByEmail(String email);
