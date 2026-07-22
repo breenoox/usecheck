@@ -44,4 +44,12 @@ public class BeanConfiguration {
     ) {
         return new UpdateUserUseCase(userGateway);
     }
+
+    @Bean
+    public ChangePasswordUseCase changePasswordUseCase(
+            IUserGateway userGateway,
+            IEncryptPassword encryptPassword
+    ) {
+        return new ChangePasswordUseCase(userGateway, encryptPassword);
+    }
 }

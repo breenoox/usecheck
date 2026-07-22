@@ -3,10 +3,10 @@ package br.com.usecheck.usersAuth.infra.cryptography;
 import br.com.usecheck.usersAuth.core.gateway.IEncryptPassword;
 import de.mkammerer.argon2.Argon2;
 import de.mkammerer.argon2.Argon2Factory;
-import org.springframework.context.annotation.Configuration;
+import org.springframework.stereotype.Component;
 
-@Configuration
-public class ArgonPasswordHasherAdapter implements IEncryptPassword {
+@Component
+public class Argon2PasswordEncryptor implements IEncryptPassword {
 
     private final Argon2 argon2 = Argon2Factory.create(Argon2Factory.Argon2Types.ARGON2id, 16, 32);
 

@@ -7,6 +7,7 @@ import br.com.usecheck.users.infra.entity.UserEntity;
 import br.com.usecheck.users.infra.mapper.UserMapper;
 import br.com.usecheck.users.infra.repository.UserJpaRepository;
 import org.springframework.data.domain.PageRequest;
+import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Component;
 
 import java.util.Optional;
@@ -37,6 +38,13 @@ public class UserGatewayImp implements IUserGateway {
     @Override
     public Optional<User> findUserById(Long id) {
         return userJpaRepository.findById(id).map(UserMapper::toDomain);
+    }
+
+    @Override
+    public Optional<User> findUserByEmail(String email) {
+        return userJpaRepository.findByEmail(email)
+                .map(userDetails -> (UserEntity) userDetails)
+                .map(UserMapper::toDomain);
     }
 
     @Override
