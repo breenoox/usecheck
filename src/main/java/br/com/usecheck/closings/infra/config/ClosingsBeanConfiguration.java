@@ -6,17 +6,7 @@ import br.com.usecheck.closings.core.gateway.IClosingTemplateGateway;
 import br.com.usecheck.closings.core.gateway.IClosingTemplateStepGateway;
 import br.com.usecheck.closings.core.gateway.ICompanyClosingTemplateGateway;
 import br.com.usecheck.closings.core.gateway.ITaxObligationGateway;
-import br.com.usecheck.closings.core.usecase.AddClosingTemplateStepUseCase;
-import br.com.usecheck.closings.core.usecase.AddExtraClosingStepUseCase;
-import br.com.usecheck.closings.core.usecase.AssignClosingTemplateToCompanyUseCase;
-import br.com.usecheck.closings.core.usecase.CompleteClosingStepUseCase;
-import br.com.usecheck.closings.core.usecase.CreateClosingTemplateUseCase;
-import br.com.usecheck.closings.core.usecase.GenerateClosingUseCase;
-import br.com.usecheck.closings.core.usecase.GetClosingDetailsUseCase;
-import br.com.usecheck.closings.core.usecase.GetCompanyClosingTemplateUseCase;
-import br.com.usecheck.closings.core.usecase.ListClosingTemplateStepsUseCase;
-import br.com.usecheck.closings.core.usecase.ListCompaniesWithActiveClosingTemplateUseCase;
-import br.com.usecheck.closings.core.usecase.ListTaxObligationsUseCase;
+import br.com.usecheck.closings.core.usecase.*;
 import br.com.usecheck.companies.core.gateway.ICompanyGateway;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -100,5 +90,10 @@ public class ClosingsBeanConfiguration {
             IClosingStepGateway closingStepGateway
     ) {
         return new GetClosingDetailsUseCase(closingGateway, closingStepGateway);
+    }
+
+    @Bean
+    public ListClosingTemplatesUseCase listClosingTemplatesUseCase(IClosingTemplateGateway closingTemplateGateway) {
+        return new ListClosingTemplatesUseCase(closingTemplateGateway);
     }
 }
