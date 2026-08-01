@@ -1,5 +1,7 @@
 package br.com.usecheck.closings.core.domain;
 
+import br.com.usecheck.closings.core.dto.output.OutputClosingTemplateSummaryDTO;
+
 import java.util.Objects;
 
 public class ClosingTemplate {
@@ -21,6 +23,10 @@ public class ClosingTemplate {
 
     public static ClosingTemplate toRestore(Long id, Long organizationId, String name, boolean active) {
         return new ClosingTemplate(id, organizationId, name, active);
+    }
+
+    public static OutputClosingTemplateSummaryDTO toOutputSummary(ClosingTemplate closingTemplate) {
+        return new OutputClosingTemplateSummaryDTO(closingTemplate.id, closingTemplate.name);
     }
 
     public Long getId() {

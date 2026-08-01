@@ -4,9 +4,12 @@ import br.com.usecheck.closings.core.dto.ClosingTemplateStepWithObligationDTO;
 import br.com.usecheck.closings.core.dto.input.AddClosingTemplateStepDTO;
 import br.com.usecheck.closings.core.dto.input.CreateClosingTemplateDTO;
 import br.com.usecheck.closings.core.dto.output.OutputClosingTemplateDTO;
+import br.com.usecheck.closings.core.dto.output.OutputClosingTemplateSummaryDTO;
 import br.com.usecheck.closings.core.usecase.AddClosingTemplateStepUseCase;
 import br.com.usecheck.closings.core.usecase.CreateClosingTemplateUseCase;
 import br.com.usecheck.closings.core.usecase.ListClosingTemplateStepsUseCase;
+import br.com.usecheck.closings.core.usecase.ListClosingTemplatesUseCase;
+import br.com.usecheck.common.dto.PaginatedResponseDTO;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.media.Content;
@@ -16,12 +19,7 @@ import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
@@ -33,15 +31,18 @@ public class ClosingTemplateController {
     private final CreateClosingTemplateUseCase createClosingTemplateUseCase;
     private final AddClosingTemplateStepUseCase addClosingTemplateStepUseCase;
     private final ListClosingTemplateStepsUseCase listClosingTemplateStepsUseCase;
+    private final ListClosingTemplatesUseCase listClosingTemplatesUseCase;
 
     public ClosingTemplateController(
             CreateClosingTemplateUseCase createClosingTemplateUseCase,
             AddClosingTemplateStepUseCase addClosingTemplateStepUseCase,
-            ListClosingTemplateStepsUseCase listClosingTemplateStepsUseCase
+            ListClosingTemplateStepsUseCase listClosingTemplateStepsUseCase,
+            ListClosingTemplatesUseCase listClosingTemplatesUseCase
     ) {
         this.createClosingTemplateUseCase = createClosingTemplateUseCase;
         this.addClosingTemplateStepUseCase = addClosingTemplateStepUseCase;
         this.listClosingTemplateStepsUseCase = listClosingTemplateStepsUseCase;
+        this.listClosingTemplatesUseCase = listClosingTemplatesUseCase;
     }
 
     @PostMapping
@@ -92,5 +93,24 @@ public class ClosingTemplateController {
             Long id
     ) {
         return ResponseEntity.ok(listClosingTemplateStepsUseCase.execute(id));
+    }
+
+    @GetMapping
+    @Operation(
+            summary = "List all closing templates",
+            description = "Returns a list of all closing templates, paginated."
+    )
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "200", description = "Templates retrieved successfully")
+    })
+    public ResponseEntity<PaginatedResponseDTO<OutputClosingTemplateSummaryDTO>> listAll(
+            @RequestParam(defaultValue = "0")
+            @Parameter(description = "Page number (0-indexed)")
+            int page,
+            @RequestParam(defaultValue = "10")
+            @Parameter(description = "Page size")
+            int size
+    ) {
+        return ResponseEntity.ok(listClosingTemplatesUseCase.execute(page, size));
     }
 }
